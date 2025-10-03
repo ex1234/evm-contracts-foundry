@@ -13,22 +13,7 @@ Minimal Solidity contracts with **Foundry** (forge/cast).
 
 ## Quickstart
 `ash
+# install foundry: https://book.getfoundry.sh/getting-started/installation
 forge --version
 forge build -vv
-# install foundry: https://book.getfoundry.sh/getting-started/installation
 `
-"@
-
- = @"
-name: CI
-on: [push, pull_request]
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: foundry-rs/foundry-toolchain@v1
-        with:
-          version: stable
-      - run: forge --version
-      - run: forge build -vv
